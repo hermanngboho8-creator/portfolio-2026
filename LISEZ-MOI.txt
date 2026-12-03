@@ -1,0 +1,153 @@
+PORTFOLIO 2026 — HERMANN GBOHO
+Site web (HTML, CSS, JavaScript) + PHP et base de données pour les messages du formulaire de contact.
+
+======================================================================
+STRUCTURE
+======================================================================
+  index.html          Accueil : hero, projets (avec filtres), showreel, à propos, compétences, parcours
+  contact.html        Page Contact : coordonnées + formulaire (relié à PHP)
+  projets/            Une page par projet (16 pages)
+  style.css           Mise en forme du site (couleurs et polices dans le bloc :root)
+  script.js           Menu mobile, mode jour/nuit, curseur, hero interactif, filtres,
+                      compteurs, visionneuse, envoi du formulaire
+
+  api/message.php     Reçoit les messages du formulaire et les enregistre dans la base
+  admin/              Espace Admin : lire les messages, suivre leur statut, y répondre
+  prive/              Réglages et code PHP (jamais accessible depuis un navigateur)
+    config.php          >>> LE SEUL FICHIER À MODIFIER <<<
+    bootstrap.php       Base de données, sécurité, sessions
+    mailer.php          Envoi des emails (réponses + notifications)
+    PHPMailer/          Bibliothèque d'envoi d'emails par SMTP (Gmail)
+    base-de-donnees.sql Tables MySQL (facultatif : elles se créent toutes seules)
+    donnees/            Base SQLite et journal des emails en mode test
+
+  image/ font/ video/ pdf/   Images, polices, vidéos et portfolio PDF
+
+======================================================================
+MODE JOUR / NUIT, CURSEUR ET ANIMATIONS
+======================================================================
+  Mode jour / nuit
+    Bouton soleil / lune en haut à droite. Le site s'ouvre en mode nuit ;
+    le choix du visiteur est gardé dans son navigateur.
+    Couleurs : style.css, bloc :root (nuit) puis :root[data-theme="clair"] (jour).
+
+  Curseur personnalisé (ordinateur avec souris seulement)
+    Point orange + anneau. Il grossit sur les liens, affiche « Voir » sur les
+    projets et « Agrandir » sur les images, passe au noir sur les fonds orange
+    et devient un grand anneau blanc sur votre photo.
+    Pour changer le mot affiché : attribut data-curseur="…" dans le HTML.
+    Réglages : style.css, partie « Curseur personnalisé ».
+
+  Hero : PORTFOLIO 2026
+    Les lettres proches du curseur passent à l'orange et se soulèvent ;
+    au survol du titre, le trait devient orange et le badge 2026 s'inverse.
+    Au toucher (téléphone) ou au clic : une vague orange traverse le mot.
+
+  Photo
+    Un peu sombre au repos, elle s'éclaire au survol et un halo de lumière
+    suit la souris (À propos et Contact).
+    Réglage de la luminosité : style.css, « brightness(.74) » au repos et
+    « brightness(1.1) » au survol.
+
+  Ces effets sont coupés pour les visiteurs qui ont demandé moins d'animations
+  dans les réglages de leur appareil.
+
+======================================================================
+CE QU'IL FAUT POUR QUE LES MESSAGES FONCTIONNENT
+======================================================================
+Un hébergement avec PHP 8 (ou plus) et MySQL / MariaDB : c'est le cas de la
+plupart des hébergeurs web (offres avec cPanel, phpMyAdmin…).
+Attention : GitHub Pages ne fait pas tourner PHP. Le site s'y affiche, mais le
+formulaire propose alors seulement d'écrire à hermanngboho8@gmail.com.
+
+======================================================================
+1. TESTER SUR VOTRE ORDINATEUR (XAMPP)
+======================================================================
+  1. Installez XAMPP (gratuit) et démarrez « Apache ».
+  2. Copiez ce dossier dans C:\xampp\htdocs\
+  3. Ouvrez prive/config.php et remplacez 'CHANGEZ-MOI' (ligne code_installation)
+     par un code à vous, par exemple 'Hermo-2026-x7'.
+  4. Ouvrez http://localhost/portfolio-2026-hermann-gboho/contact.html
+     et envoyez-vous un message.
+  5. Ouvrez http://localhost/portfolio-2026-hermann-gboho/admin/
+     Première visite : entrez votre code d'installation, votre email et un mot de
+     passe (10 caractères minimum). Votre compte est créé.
+  En local, la base est un simple fichier (SQLite) et les emails ne partent pas :
+  ils sont écrits dans prive/donnees/emails.log (« mode test »).
+
+======================================================================
+2. METTRE EN LIGNE
+======================================================================
+  1. Dans le panneau de votre hébergeur, créez une base MySQL.
+     Notez : nom de la base, utilisateur, mot de passe, serveur (souvent localhost).
+  2. Dans prive/config.php :
+       'db_driver'   => 'mysql',
+       'db_host'     => 'localhost',
+       'db_name'     => 'nom_de_votre_base',
+       'db_user'     => 'utilisateur_de_la_base',
+       'db_password' => 'mot_de_passe_de_la_base',
+       'code_installation' => 'votre-code-secret',
+       'site_url'    => 'https://www.votre-domaine.com',
+  3. Envoi des emails avec Gmail (recommandé) :
+       a. Activez la validation en 2 étapes sur votre compte Google.
+       b. Créez un « mot de passe d'application » : myaccount.google.com/apppasswords
+          (16 caractères).
+       c. Dans prive/config.php :
+            'mail_mode'     => 'smtp',
+            'smtp_password' => 'les16caracteres',
+     (Autre possibilité : 'mail_mode' => 'mail' si votre hébergeur autorise mail().)
+  4. Envoyez tout le contenu du dossier dans « public_html » (FTP ou gestionnaire de
+     fichiers de l'hébergeur).
+  5. Ouvrez https://www.votre-domaine.com/admin/ et créez votre compte avec le code.
+  6. Faites un essai depuis la page Contact : le message arrive dans l'Admin et vous
+     recevez un email de notification.
+
+======================================================================
+3. UTILISER L'ESPACE ADMIN  (https://www.votre-domaine.com/admin/)
+======================================================================
+  - Onglets : Tous, Nouveaux, Répondus, Archivés (avec le nombre de messages).
+  - Recherche : par nom, email, type de projet ou mot du message.
+  - Un message ouvert passe automatiquement de « Nouveau » à « Lu ».
+  - Répondre : écrivez dans la zone en bas, puis « Envoyer la réponse » (ou Ctrl + Entrée).
+    La réponse part par email au visiteur et reste dans l'historique.
+    Le message passe en « Répondu ».
+  - Marquer non lu, Archiver / Désarchiver, Supprimer (définitif).
+  - Chaque nouveau message vous est aussi signalé par email (réglage
+    'notifier_nouveau_message' dans prive/config.php).
+  - Mon compte (en haut à droite) : changer de mot de passe une fois connecté.
+  - L'icône en forme d'œil, dans chaque champ de mot de passe, affiche ce que vous tapez.
+
+  MOT DE PASSE OUBLIÉ
+  - Sur la page de connexion, cliquez sur « Mot de passe oublié ? » et indiquez votre email.
+  - Vous recevez un lien valable 1 heure (une seule utilisation) : il ouvre une page pour
+    choisir un nouveau mot de passe.
+  - En mode test ('mail_mode' => 'journal'), l'email ne part pas : le lien est écrit dans
+    prive/donnees/emails.log.
+  - En ligne, remplissez bien 'site_url' dans prive/config.php pour que le lien soit correct.
+
+======================================================================
+4. SÉCURITÉ
+======================================================================
+  - Mots de passe chiffrés, protection contre les envois de formulaires frauduleux
+    (jetons CSRF), blocage après 5 essais de connexion ratés (15 min), limite de
+    5 messages par heure et par visiteur, piège anti-robots dans le formulaire.
+  - Le dossier prive/ est bloqué par prive/.htaccess (serveurs Apache, le cas le plus
+    courant). Sur un serveur Nginx, demandez à l'hébergeur de bloquer /prive/.
+  - Le dossier prive/donnees/ doit rester accessible en écriture par PHP.
+  - Activez le HTTPS (certificat SSL gratuit chez la plupart des hébergeurs).
+  - Dernier recours si vous n'avez plus accès à votre email : dans phpMyAdmin, videz la
+    table « admins », puis retournez sur /admin/ pour recréer le compte avec votre code
+    d'installation.
+
+======================================================================
+5. MODIFIER LE SITE
+======================================================================
+  Charte : dans style.css, bloc :root : --couleur_1 (orange), --couleur_2 (noir),
+  --couleur_3 (blanc cassé), --my_font_one (Belanosima), --my_font_two (Catamaran).
+
+  Ajouter un projet :
+    1. Dupliquez une page de projets/ (par exemple kyeg.html) et renommez-la.
+    2. Changez le titre, les textes et les images (dans image/projets/nom-du-projet/).
+    3. Dans index.html, copiez un bloc <a class="carte" ...> dans la grille des projets
+       et faites-le pointer vers la nouvelle page. data-cat choisit le filtre :
+       branding, print, evenementiel, textile, 3d ou web.

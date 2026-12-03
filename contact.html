@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Hermann Gboho</title>
+    <meta name="description" content="Un projet, une idée ou une collaboration ? Contactez Hermann Gboho, graphiste et directeur artistique à San-Pedro.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Contact — Hermann Gboho">
+    <meta property="og:description" content="Un projet, une idée ou une collaboration ? Contactez Hermann Gboho, graphiste et directeur artistique à San-Pedro.">
+    <meta property="og:image" content="image/portrait-hermann-gboho.jpg">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" type="image/png" href="image/logo/favicon.png">
+    <script>try{if(localStorage.getItem('hg-theme')==='clair')document.documentElement.setAttribute('data-theme','clair')}catch(e){}</script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body class="page-contact">
+    <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+    <header class="nav-bar" id="nav-bar">
+        <a class="logo" href="index.html" aria-label="Hermann Gboho, accueil">
+            <img src="image/logo/hs-blanc.png" alt="" width="28" height="32">
+            <span>Hermann Gboho</span>
+        </a>
+        <nav class="menu" id="menu" aria-label="Navigation principale">
+            <ul>
+                <li><a href="index.html#projets">Projets</a></li>
+                <li><a href="index.html#a-propos">À propos</a></li>
+                <li><a href="index.html#competences">Compétences</a></li>
+                <li><a href="contact.html" aria-current="page">Contact</a></li>
+            </ul>
+            <a class="bouton bouton-plein" href="pdf/portfolio-2026-hermann-gboho.pdf" download>Portfolio PDF</a>
+        </nav>
+        <button class="theme-bascule" id="theme-bascule" type="button" aria-label="Passer en mode jour" title="Mode jour">
+            <svg class="icone-soleil" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg class="icone-lune" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.3 8.3 0 0 1 9.4 3.8a8.3 8.3 0 1 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="menu_humberger" id="menu_humberger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu">
+            <span></span><span></span>
+        </button>
+    </header>
+
+    <main id="contenu">
+        <section class="contact-tete grille" aria-labelledby="contact-titre">
+            <h1 class="titre-geant" id="contact-titre">Contact</h1>
+            <p class="contact-intro">Un projet, une idée ou une collaboration en tête ? Écrivez-moi, je serai ravi d'échanger avec vous.</p>
+            <i class="mk mk-a" aria-hidden="true"></i><i class="mk mk-b" aria-hidden="true"></i><i class="mk mk-c" aria-hidden="true"></i><i class="mk mk-d" aria-hidden="true"></i>
+        </section>
+
+        <section class="contact-corps grille" aria-label="Coordonnées et formulaire">
+            <div class="contact-infos">
+                <a class="pastille-mail" href="mailto:hermanngboho8@gmail.com"><svg viewBox="0 0 24 18" width="30" height="23" aria-hidden="true"><rect x="1.2" y="1.2" width="21.6" height="15.6" rx="2" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M2 2.5 12 10 22 2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg><span>hermanngboho8@gmail.com</span></a>
+                <dl class="coordonnees">
+                    <div><dt>Téléphone</dt><dd><a href="tel:+2250758774741">+225 07 58 77 47 41</a></dd></div>
+                    <div><dt>Adresse</dt><dd>San-Pedro, Côte d'Ivoire</dd></div>
+                    <div><dt>Studio</dt><dd>Hermo Studio<br><a href="mailto:contacthermostudio@gmail.com">contacthermostudio@gmail.com</a><br><a href="https://www.hermostudio.com" rel="noopener">hermostudio.com</a></dd></div>
+                </dl>
+                <p class="dispo"><i aria-hidden="true"></i>Disponible pour de nouveaux projets</p>
+                <figure class="contact-portrait">
+                    <img src="image/portrait-hermann-gboho.jpg" alt="Portrait de Hermann Gboho" width="550" height="1100" loading="lazy" decoding="async">
+                    <span class="lumiere" aria-hidden="true"></span>
+                </figure>
+            </div>
+
+            <form class="formulaire" id="formulaire-contact" action="api/message.php" method="post" novalidate>
+                <h2>Écrire un message</h2>
+                <div class="champ">
+                    <label for="nom">Nom</label>
+                    <input type="text" id="nom" name="nom" autocomplete="name" placeholder="Votre nom" maxlength="100" required>
+                    <p class="champ-erreur" id="erreur-nom"></p>
+                </div>
+                <div class="champ">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" autocomplete="email" placeholder="vous@exemple.com" maxlength="190" required>
+                    <p class="champ-erreur" id="erreur-email"></p>
+                </div>
+                <div class="champ-piege" aria-hidden="true">
+                    <label for="site_web">Laissez ce champ vide</label>
+                    <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="champ">
+                    <label for="projet">Type de projet</label>
+                    <select id="projet" name="projet"><option>Branding / logo</option><option>Print : affiche, flyer, covering</option><option>Événementiel</option><option>Textile &amp; goodies</option><option>3D &amp; packaging</option><option>Site web</option><option>Autre</option></select>
+                </div>
+                <div class="champ">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="6" placeholder="Parlez-moi de votre projet, de vos délais et de votre budget." maxlength="5000" required></textarea>
+                    <p class="champ-erreur" id="erreur-message"></p>
+                </div>
+                <button class="bouton bouton-plein" type="submit">Envoyer le message</button>
+                <p class="formulaire-note" id="formulaire-note" role="status" aria-live="polite">Votre message m'arrive directement. Je vous réponds par email.</p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="pied">
+        <div class="pied-haut">
+            <img src="image/logo/hermo-studio-blanc.png" alt="Hermo Studio" width="139" height="60">
+            <a class="pied-mail" href="mailto:hermanngboho8@gmail.com">hermanngboho8@gmail.com</a>
+        </div>
+        <div class="pied-bas">
+            <p>© <span data-annee>2026</span> Hermo Studio · Hermann Gboho, graphiste & directeur artistique</p>
+            <nav aria-label="Liens du pied de page">
+                <a href="index.html#projets">Projets</a>
+                <a href="contact.html">Contact</a>
+                <a href="pdf/portfolio-2026-hermann-gboho.pdf" download>Portfolio PDF</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
